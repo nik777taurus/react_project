@@ -1,0 +1,55 @@
+.page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 32px 0 160px;
+}
+
+.title {
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 56px;
+  margin-bottom: 64px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  -moz-column-gap: 40px;
+       column-gap: 40px;
+  row-gap: 64px;
+}
+
+.skeletonCard {
+  width: 290px;
+  height: 304px;
+  border-radius: var(--border-radius-xl);
+  background: linear-gradient(90deg, var(--bg-card) 0%, var(--bg-card-hover) 50%, var(--bg-card) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+@media (max-width: 768px) {
+  .page {
+    max-width: 335px;
+    padding: 8px 0 40px;
+  }
+  .title {
+    font-size: 24px;
+    line-height: 32px;
+  }
+  .grid {
+    grid-template-columns: repeat(1, 1fr);
+    row-gap: 24px;
+  }
+  .skeletonCard {
+    width: 335px;
+  }
+}/*# sourceMappingURL=GenresPage.module.css.map */

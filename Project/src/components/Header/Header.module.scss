@@ -1,0 +1,330 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  background-color: transparent;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.inner {
+  max-width: 1440px;
+  height: 96px;
+  margin: 0 auto;
+  padding: 24px 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 80px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  transition: opacity 0.2s ease;
+  outline: none;
+
+  &:hover {
+    opacity: 0.85;
+  }
+}
+
+.logoImage {
+  width: 145px;
+  height: 32px;
+  display: block;
+}
+
+.centerGroup {
+  width: calc(100% - 145px - 69px - 160px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+}
+
+.nav {
+  display: flex;
+  gap: 40px;
+  font-size: 14px;
+}
+
+.navLink {
+  padding: 8px 0;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 32px;
+  color: var(--text-primary);
+  border-bottom: 1.5px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+
+  &:hover{
+    color: var(--accent);
+  }
+
+  &:focus-visible {
+    outline: none;
+    border-bottom-color: var(--accent-focus);
+  }
+}
+
+.active {
+  border-bottom-color: var(--accent-focus);
+}
+
+.searchWrapper {
+  position: relative;
+  display: flex;
+  width: calc(100% - 212px - 40px);
+  min-width: 124px;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background-color: var(--bg-card);
+  border-radius: var(--border-radius);
+  color: var(--text-primary);
+  cursor: text;
+  transition: all 0.2s ease;
+
+  &:hover,
+  &:focus-within {
+    background-color: var(--bg-card-hover);
+  }
+}
+
+.searchIcon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  opacity: 0.2;
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 24px;
+  padding: 0;
+  padding-right: 36px;
+
+  &::placeholder {
+    color: var(--text-primary);
+    opacity: 0.2;
+  }
+}
+
+.searchDeleteButton {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-secondary);
+  z-index: 2;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: var(--text-primary);
+  }
+
+  &:focus-visible {
+    outline: 1.5px solid var(--accent-focus);
+    outline-offset: 2px;
+  }
+}
+
+.searchDeleteIcon {
+  width: 24px;
+  height: 24px;
+  opacity: 0.2;
+}
+
+.loginButton {
+  min-width: 69px;
+  width: auto;
+  min-height: 48px;
+  background-color: transparent;
+  color: var(--text-primary);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 32px;
+  white-space: nowrap;
+  transition: color 0.2s ease, border-color 0.2s ease;
+
+  &:hover{
+    color: var(--accent);
+  }
+
+  &:focus-visible {
+    border-bottom: 1.5px solid var(--accent-focus);
+    outline: none;
+  }
+}
+
+.userButton {
+  min-width: 69px;
+  width: auto;
+  min-height: 48px;
+  background-color: transparent;
+  color: var(--text-primary);
+  font-size: 24px;
+  font-weight: 400;
+  border-bottom: 1.5px solid transparent;
+  white-space: nowrap;
+  transition: border-color 0.2s ease, color 0.2s ease;
+
+  &:hover {
+    color: var(--accent);
+  }
+
+  &:focus-visible {
+    border-bottom: 1.5px solid var(--accent-focus);
+    outline: none;
+  }
+}
+
+.loginButton.active {
+  border-bottom: 1.5px solid var(--accent-focus);
+}
+
+.userButton.active {
+  border-bottom: 1.5px solid var(--accent-focus);
+}
+
+.mobileIcon {
+  display: none;
+  width: 24px;
+  height: 24px;
+}
+
+.searchIconButton {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.navIcon {
+  display: none;
+  width: 24px;
+  height: 24px;
+}
+
+.navText,
+.buttonText {
+  display: inline;
+}
+
+@media (max-width: 870px) {
+  .inner {
+    height: 64px;
+    padding: 16px 20px;
+    gap: 20px;
+    justify-content: flex-end;
+  }
+
+  .logo {
+    margin-right: auto;
+  }
+
+  .logoImage {
+    width: 80px;
+    height: 18px;
+  }
+
+  .centerGroup {
+    width: auto;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .nav {
+    gap: 20px;
+  }
+
+  .navLinkHome {
+    display: none;
+  }
+
+  .navLinkGenres {
+    padding: 0;
+
+    .navText {
+      display: none;
+    }
+
+    .navIcon {
+      display: block;
+    }
+  }
+
+  .searchWrapper {
+    display: none;
+  }
+
+  .searchIconButton {
+    display: flex;
+
+    .mobileIcon {
+      display: block;
+    }
+  }
+
+  .loginButton,
+  .userButton {
+    min-width: auto;
+    min-height: auto;
+    padding: 0;
+    background: none;
+    border: none;
+    font-size: inherit;
+    font-weight: inherit;
+
+    .buttonText {
+      display: none;
+    }
+
+    .mobileIcon {
+      display: block;
+    }
+  }
+
+  .loginButton,
+  .userButton,
+  .searchIconButton,
+  .navLinkGenres {
+    &:hover,
+    &:focus-visible {
+      background-color: transparent;
+      border: none;
+      outline: 1.5px solid var(--accent-focus);
+      outline-offset: 2px;
+    }
+  }
+
+  .navLinkGenres:hover,
+  .navLinkGenres:focus-visible {
+    border-bottom: 1.5px solid transparent;
+  }
+}

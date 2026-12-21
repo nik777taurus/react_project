@@ -1,0 +1,59 @@
+.rating {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: var(--border-radius-xs);
+  font-family: 'Play', sans-serif;
+  color: var(--text-primary);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  width: 70px;
+  height: 32px;
+}
+
+.star {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.value {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.gold {
+  background-color: var(--gold);
+}
+
+.success {
+  background-color: var(--success);
+}
+
+.warning {
+  background-color: var(--warning);
+}
+
+.danger {
+  background-color: var(--danger);
+}
+
+.small {
+  width: 47px;
+  height: 20px;
+  padding: 2px 8px;
+  border-radius: 10px;
+
+  .star {
+    width: 10px;
+    height: 10px;
+  }
+
+  .value {
+    font-size: 12px;
+    line-height: 16px;
+  }
+}

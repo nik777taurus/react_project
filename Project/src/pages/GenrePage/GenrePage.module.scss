@@ -1,0 +1,101 @@
+.page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 32px 0 160px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 64px;
+
+  &:hover {
+    .backLink {
+      transform: translateX(-10px);
+    }
+  }
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  color: var(--text-secondary);
+  transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+
+  &:focus-visible {
+    outline: 1.5px solid var(--accent-focus);
+    outline-offset: 2px;
+  }
+}
+
+.backIcon {
+  width: 40px;
+  height: 40px;
+  display: block;
+}
+
+.title {
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 56px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  column-gap: 40px;
+  row-gap: 64px;
+  margin-bottom: 64px;
+}
+
+.loadMoreWrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.empty,
+.error {
+  text-align: center;
+  color: var(--text-secondary);
+  padding: 60px 24px;
+  font-size: 15px;
+}
+
+.error {
+  color: var(--danger);
+}
+
+@media (max-width: 768px) {
+  .page {
+    max-width: 335px;
+    padding: 8px 0 40px;
+  }
+
+  .header {
+    margin-bottom: 40px;
+  }
+
+  .backLink {
+    width: 32px;
+    height: 32px;
+  }
+
+  .backIcon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .title {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(1, 1fr);
+    row-gap: 24px;
+  }
+}
