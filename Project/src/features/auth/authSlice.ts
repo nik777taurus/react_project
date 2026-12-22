@@ -56,9 +56,23 @@ export const registerUser = createAsyncThunk<
   }
 });
 
-export const logoutUser = createAsyncThunk("auth/logout", async () => {
-  await authApi.logout();
-  clearMockFavorites();
+export const logoutUser = createAsyncThunk<
+  void,
+  void,
+  { rejectValue: string; dispatch: AppDispatch }
+>("auth/logout", async (_, { rejectWithValue, dispatch }) => {
+  try {
+    await authApi.logout();
+    clearMockFavorites();
+  } catch {
+    dispatch(
+      addToast({
+        type: "error",
+        message: "Не удалось выйти из аккаунта. Попробуйте ещё раз",
+      }),
+    );
+    return rejectWithValue("Не удалось выйти из аккаунта");
+  }
 });
 
 export const fetchProfile = createAsyncThunk<

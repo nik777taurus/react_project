@@ -121,7 +121,7 @@ describe("authSlice", () => {
   });
 
   describe("logoutUser", () => {
-    it("очищает user после выхода и вызывает clearMockFavorites", async () => {
+    it("очищает user после выхода", async () => {
       mockedAuthApi.login.mockResolvedValue({} as User);
       mockedAuthApi.getProfile.mockResolvedValue(mockUser);
       mockedAuthApi.logout.mockResolvedValue();
@@ -136,6 +136,22 @@ describe("authSlice", () => {
       expect(store.getState().auth.user).toBeNull();
       expect(store.getState().auth.status).toBe("idle");
       expect(mockedClearMockFavorites).toHaveBeenCalled();
+    });
+
+    it("НЕ очищает user при ошибке logout (503)", async () => {
+      mockedAuthApi.login.mockResolvedValue({} as User);
+      mockedAuthApi.getProfile.mockResolvedValue(mockUser);
+      mockedAuthApi.logout.mockRejectedValue({ response: { status: 503 } });
+
+      const store = createTestStore();
+      await store.dispatch(
+        loginUser({ email: "test@test.com", password: "123" }),
+      );
+      expect(store.getState().auth.user).toEqual(mockUser);
+
+      await store.dispatch(logoutUser());
+      expect(store.getState().auth.user).toEqual(mockUser);
+      expect(mockedClearMockFavorites).not.toHaveBeenCalled();
     });
   });
 

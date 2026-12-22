@@ -113,12 +113,7 @@ export const moviesApi = {
         throw new Error("Prisma error in response");
       }
 
-      const movies = extractMovies(data);
-      if (movies.length === 0) {
-        console.warn("[getMovies] API вернул пустой список. Используем моки.");
-        throw new Error("Empty API response");
-      }
-      return movies;
+      return extractMovies(data);
     } catch (error) {
       logFallback("getMovies", error);
       const mocks = await loadMockMovies();
@@ -152,14 +147,7 @@ export const moviesApi = {
         throw new Error("Prisma error in response");
       }
 
-      const movies = extractMovies(data);
-      if (movies.length === 0) {
-        console.warn(
-          "[getTopMovies] API вернул пустой список. Используем моки.",
-        );
-        throw new Error("Empty API response");
-      }
-      return movies;
+      return extractMovies(data);
     } catch (error) {
       logFallback("getTopMovies", error);
       return await loadMockTop10();

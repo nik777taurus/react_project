@@ -29,6 +29,7 @@ export interface User {
 }
 
 export interface Genre {
+  slug: string;
   name: string;
   image: string;
 }

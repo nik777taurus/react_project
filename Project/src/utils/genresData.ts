@@ -17,7 +17,7 @@ const GENRES_META: GenreMeta[] = [
   { slug: "family", name: "Семейный", image: "/img/genres/family.jpg" },
   { slug: "comedy", name: "Комедия", image: "/img/genres/comedy.jpg" },
   { slug: "romance", name: "Романтика", image: "/img/genres/romance.jpg" },
-  { slug: "music", name: "Музыкальный", image: "/img/genres/music.jpg" },
+  { slug: "music", name: "Мелодрама", image: "/img/genres/music.jpg" },
   { slug: "crime", name: "Криминал", image: "/img/genres/crime.jpg" },
   { slug: "tv-movie", name: "Телефильм", image: "/img/genres/tv-movie.jpg" },
   {
@@ -38,6 +38,7 @@ const GENRES_META: GenreMeta[] = [
 ];
 
 export const genresData: Genre[] = GENRES_META.map((meta) => ({
+  slug: meta.slug,
   name: meta.name,
   image: meta.image,
 }));
@@ -50,4 +51,9 @@ export const getGenreSlugByName = (name: string): string | null => {
 export const getGenreNameBySlug = (slug: string): string | null => {
   const found = GENRES_META.find((meta) => meta.slug === slug);
   return found ? found.name : null;
+};
+
+export const getGenreBySlug = (slug: string): Genre | null => {
+  const found = genresData.find((genre) => genre.slug === slug);
+  return found ?? null;
 };

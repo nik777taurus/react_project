@@ -50,9 +50,11 @@ export const AccountPage: React.FC = () => {
   if (!user) return null;
 
   const handleLogout = async () => {
-    await dispatch(logoutUser());
-    dispatch(clearFavorites());
-    navigate("/", { replace: true });
+    const result = await dispatch(logoutUser());
+    if (logoutUser.fulfilled.match(result)) {
+      dispatch(clearFavorites());
+      navigate("/", { replace: true });
+    }
   };
 
   const handleRemoveFavorite = async (movieId: number) => {

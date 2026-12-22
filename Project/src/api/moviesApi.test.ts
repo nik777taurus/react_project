@@ -63,6 +63,14 @@ describe("moviesApi", () => {
 
       expect(result).toEqual([mockMovie]);
     });
+
+    it("возвращает пустой список при успехе с [] (без fallback)", async () => {
+      mockedAxios.get.mockResolvedValue({ data: [] });
+
+      const result = await moviesApi.getMovies({ title: "Spirited Away" });
+
+      expect(result).toEqual([]);
+    });
   });
 
   describe("getTopMovies", () => {

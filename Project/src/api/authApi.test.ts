@@ -57,23 +57,15 @@ describe("authApi", () => {
       expect(localStorage.getItem("mockUser")).toBeTruthy();
     });
 
-    it("возвращает мок-пользователя при 400 (ALLOW_MOCK_AUTH=true)", async () => {
+    it("пробрасывает 400 (неверные данные) — без fallback", async () => {
       mockedAxios.post.mockRejectedValue({
         response: { status: 400, data: { error: "Invalid" } },
       });
 
-      const result = await authApi.login({
-        email: "bad@test.com",
-        password: "bad",
-      });
-
-      expect(result).toEqual({
-        id: 1,
-        email: "bad@test.com",
-        name: "Иван",
-        surname: "Иванов",
-      });
-      expect(localStorage.getItem("mockUser")).toBeTruthy();
+      await expect(
+        authApi.login({ email: "bad@test.com", password: "bad" }),
+      ).rejects.toBeTruthy();
+      expect(localStorage.getItem("mockUser")).toBeNull();
     });
   });
 
@@ -115,6 +107,22 @@ describe("authApi", () => {
       expect(result).toEqual(realUser);
       expect(localStorage.getItem("mockUser")).toBeNull();
     });
+
+    it("пробрасывает 400 при регистрации — без fallback", async () => {
+      mockedAxios.post.mockRejectedValue({
+        response: { status: 400, data: { error: "Email already exists" } },
+      });
+
+      await expect(
+        authApi.register({
+          email: "exists@test.com",
+          password: "123",
+          name: "Иван",
+          surname: "Иванов",
+        }),
+      ).rejects.toBeTruthy();
+      expect(localStorage.getItem("mockUser")).toBeNull();
+    });
   });
 
   describe("getProfile", () => {
@@ -137,6 +145,26 @@ describe("authApi", () => {
       mockedAxios.get.mockRejectedValue({ response: { status: 401 } });
 
       await expect(authApi.getProfile()).rejects.toBeTruthy();
+    });
+  });
+
+  describe("logout", () => {
+    it("вызывает API и очищает mockUser при успехе", async () => {
+      localStorage.setItem("mockUser", JSON.stringify({ id: 1 }));
+      mockedAxios.get.mockResolvedValue({ data: { result: true } });
+
+      await authApi.logout();
+
+      expect(mockedAxios.get).toHaveBeenCalledWith("/auth/logout");
+      expect(localStorage.getItem("mockUser")).toBeNull();
+    });
+
+    it("пробрасывает 503 — без очистки mockUser", async () => {
+      localStorage.setItem("mockUser", JSON.stringify({ id: 1 }));
+      mockedAxios.get.mockRejectedValue({ response: { status: 503 } });
+
+      await expect(authApi.logout()).rejects.toBeTruthy();
+      expect(localStorage.getItem("mockUser")).not.toBeNull();
     });
   });
 });

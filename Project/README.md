@@ -44,14 +44,14 @@
 ### Страницы
 
 - **Главная** (`/`) — случайный фильм (с кнопкой «другой»), топ-10 фильмов по рейтингу.
-- **Жанры** (`/genres`) — сетка из 20 жанров с локализованными названиями.
+- **Жанры** (`/genres`) — сетка жанров по ответу `GET /movie/genres` (подписи и картинки — из локального словаря `genresData`).
 - **Жанр** (`/genres/:genre`) — фильмы жанра с кнопкой «Показать ещё» (по 10).
 - **Фильм** (`/movie/:id`) — детальная информация, трейлер, кнопка избранного.
 - **Аккаунт** (`/account`) — две вкладки: «Избранные фильмы» и «Настройки аккаунта».
 
 ### Компоненты
 
-- **`Header`** — логотип, навигация, поиск (desktop: инпут, mobile: иконка → overlay), кнопка входа/имя пользователя.
+- **`Header`** — логотип, навигация, поиск (desktop: инпут, mobile: иконка → overlay), кнопка входа / **фамилия пользователя** (после авторизации).
 - **`Footer`** — 4 иконки соцсетей (VK, YouTube, OK, Telegram).
 - **`RandomMovie`** — hero-секция со случайным фильмом, скелетоны, фиксированная высота.
 - **`TopMovies`** — топ-10 фильмов с номерами, горизонтальный скролл на mobile.
@@ -72,7 +72,7 @@
 - **Поиск** — серверный (`?title=`) с debounce 600 мс.
 - **Случайный фильм** — кнопка обновления, скелетоны.
 - **Трейлер** — YouTube IFrame API, автоплей, свои кнопки.
-- **Жанры** — перевод на русский (словарь 20 жанров), локальные картинки.
+- **Жанры** — загрузка через `moviesApi.getGenres()` (список жанров с сервера), перевод на русский и картинки — из локального словаря `genresData`.
 
 ### Особенности
 
@@ -127,17 +127,15 @@ npm start
 
 ## ⚙️ Переменные окружения
 
-| Переменная                  | Описание                                                         | По умолчанию                      |
-| --------------------------- | ---------------------------------------------------------------- | --------------------------------- |
-| `REACT_APP_API_URL`         | URL API-сервера                                                  | `https://cinemaguide.skillbox.cc` |
-| `REACT_APP_ALLOW_MOCK_AUTH` | Fallback на мок-пользователя при `400` в `/user` и `/auth/login` | `true`                            |
-| `REACT_APP_FORCE_MOCKS`     | Форсировать мок-режим (все запросы → моки)                       | `false`                           |
+| Переменная              | Описание                                   | По умолчанию                      |
+| ----------------------- | ------------------------------------------ | --------------------------------- |
+| `REACT_APP_API_URL`     | URL API-сервера                            | `https://cinemaguide.skillbox.cc` |
+| `REACT_APP_FORCE_MOCKS` | Форсировать мок-режим (все запросы → моки) | `false`                           |
 
 **Пример `.env`:**
 
 ```env
 REACT_APP_API_URL=https://cinemaguide.skillbox.cc
-REACT_APP_ALLOW_MOCK_AUTH=true
 REACT_APP_FORCE_MOCKS=false
 ```
 
@@ -154,7 +152,8 @@ REACT_APP_FORCE_MOCKS=false
 - **`P1001`** (Prisma: БД недоступна) — API возвращает `200` с `{ code: 'P1001' }`.
 - **`ERR_NETWORK`** — сетевая ошибка.
 - **`5xx`** — сервер упал.
-- **`400`** — только если `REACT_APP_ALLOW_MOCK_AUTH=true` (для `/user` и `/auth/login`).
+
+> `400` и `401` — реальные ошибки (неверный пароль, неверные данные, гость) — **пробрасываются** как ошибки, fallback на моки **не** срабатывает.
 
 ### Моки
 
@@ -255,19 +254,19 @@ cinemaguide/
 npm test -- --watchAll=false
 ```
 
-**Что проверяется** (9 файлов, 72 теста):
+**Что проверяется** (9 файлов, 74 теста):
 
-| Файл                                            | Тестов | Покрытие                                                                                   |
-| ----------------------------------------------- | ------ | ------------------------------------------------------------------------------------------ |
-| `src/utils/youtube.test.ts`                     | 16     | `getEmbedUrl`, `getYouTubeThumbnail`, `getYouTubeId`                                       |
-| `src/utils/genresData.test.ts`                  | 9      | `genresData`, `getGenreSlugByName`, `getGenreNameBySlug`                                   |
-| `src/features/auth/authSlice.test.ts`           | 5      | `loginUser`, `registerUser`, `logoutUser`, `forceLogout`                                   |
-| `src/features/favorites/favoritesSlice.test.ts` | 5      | `fetchFavorites`, `addFavorite`, `removeFavorite`, `clearFavorites`                        |
-| `src/features/modals/modalsSlice.test.ts`       | 5      | `openAuthModal`, `openSearchModal`, `openTrailerModal`, `closeModal`, `setSearchQuery`     |
-| `src/api/authApi.test.ts`                       | 7      | `login`, `register`, `getProfile` — успех / fallback / 401                                 |
-| `src/api/moviesApi.test.ts`                     | 9      | `getMovies`, `getTopMovies`, `getMovieById`, `getRandomMovie`, `getGenres` — успех / P1001 |
-| `src/api/favoritesApi.test.ts`                  | 6      | `getFavorites`, `addFavorite`, `removeFavorite`, `clearMockFavorites` — успех / 401        |
-| `src/components/ui/Rating/Rating.test.tsx`      | 7      | `Rating` (варианты, `small`, `NaN`)                                                        |
+| Файл                                            | Тестов | Покрытие                                                                                                  |
+| ----------------------------------------------- | ------ | --------------------------------------------------------------------------------------------------------- |
+| `src/utils/youtube.test.ts`                     | 16     | `getEmbedUrl`, `getYouTubeThumbnail`, `getYouTubeId`                                                      |
+| `src/utils/genresData.test.ts`                  | 8      | `genresData`, `getGenreSlugByName`, `getGenreNameBySlug`, `getGenreBySlug`                                |
+| `src/features/auth/authSlice.test.ts`           | 7      | `loginUser`, `registerUser`, `logoutUser`, `forceLogout`                                                  |
+| `src/features/favorites/favoritesSlice.test.ts` | 5      | `fetchFavorites`, `addFavorite`, `removeFavorite`, `clearFavorites`                                       |
+| `src/features/modals/modalsSlice.test.ts`       | 5      | `openAuthModal`, `openSearchModal`, `openTrailerModal`, `closeModal`, `setSearchQuery`                    |
+| `src/api/authApi.test.ts`                       | 10     | `login`, `register`, `getProfile`, `logout` — успех / fallback / 400 / 401 / 503                          |
+| `src/api/moviesApi.test.ts`                     | 10     | `getMovies`, `getTopMovies`, `getMovieById`, `getRandomMovie`, `getGenres` — успех / P1001 / пустой ответ |
+| `src/api/favoritesApi.test.ts`                  | 6      | `getFavorites`, `addFavorite`, `removeFavorite`, `clearMockFavorites` — успех / 401                       |
+| `src/components/ui/Rating/Rating.test.tsx`      | 7      | `Rating` (варианты, `small`, `NaN`)                                                                       |
 
 **Тесты проходят в обоих режимах** — обычном и мок-режиме (они не зависят от `.env`, мокают `axios` через `jest.mock`).
 
@@ -373,6 +372,8 @@ npx serve -s build
 - **Mobile**: иконка → `SearchOverlay` (overlay-инпут + горизонтальный список).
 - **Серверный поиск** — `?title=`.
 - **Debounce** — 600 мс.
+- **Пустой ответ API** (`[]`) —\*\* **не ошибка**: интерфейс показывает «Ничего не найдено» (fallback на моки **не** срабатывает).
+- **Кнопка очистки** — `search-delete.svg` (desktop), `search-close.svg` (mobile).
 
 ### Трейлер
 
@@ -395,16 +396,19 @@ npx serve -s build
 
 - **Cookie-сессия** — `withCredentials: true`.
 - **`fetchProfile`** — при монтировании `App`.
-- **`logoutUser`** — `GET /auth/logout` + очистка Redux + `clearMockFavorites`.
+- **`login`** — `POST /auth/login`; при `400`/`401` ошибка **пробрасывается**, форма остаётся открытой.
+- **`logout`** — `GET /auth/logout`; выход завершается **только** при успешном ответе сервера. При `503`/`ERR_NETWORK`/`P1001` — тост «Не удалось выйти из аккаунта. Попробуйте ещё раз», пользователь остаётся авторизован.
+- **`logoutUser`** — `GET /auth/logout` + очистка Redux + `clearMockFavorites` (только при успехе).
 - **`forceLogout`** — при 401 (сессия истекла) — обработчик в `axiosInstance`.
-- **Мок-режим** — `mockUser` в `localStorage`.
+- **Мок-режим** — `mockUser` в `localStorage` (только при `REACT_APP_FORCE_MOCKS=true` или `P1001`/`ERR_NETWORK`/`5xx`).
 
 ### Мок-режим
 
 - **`isPrismaErrorInResponse`** — проверка `data.code === 'P1001'`.
-- **`shouldFallback`** — `ERR_NETWORK`, `P1001`, `5xx`, `400` (если `ALLOW_MOCK_AUTH`).
+- **`shouldFallback`** — `ERR_NETWORK`, `P1001`, `5xx`.
 - **`loadMockMovies`** / **`loadMockTop10`** — загрузка JSON.
 - **`localStorage`** — `mockUser`, `mockFavorites`, `sessionExpired`.
+- **Включение** — `REACT_APP_FORCE_MOCKS=true` (все запросы → `ERR_NETWORK` → fallback на моки).
 
 ---
 

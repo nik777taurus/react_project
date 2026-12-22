@@ -131,7 +131,7 @@ export const Header: React.FC = () => {
               alt=""
               className={styles.mobileIcon}
             />
-            <span className={styles.buttonText}>{user.name}</span>
+            <span className={styles.buttonText}>{user.surname}</span>
           </button>
         ) : (
           <button

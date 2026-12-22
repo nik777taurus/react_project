@@ -10,7 +10,7 @@ const isPrismaErrorInResponse = (data: unknown): boolean => {
   return obj.code === "P1001" || obj.name === "PrismaClientKnownRequestError";
 };
 
-const shouldFallback = (error: unknown, allow400 = false): boolean => {
+const shouldFallback = (error: unknown): boolean => {
   if (!error || typeof error !== "object") return false;
   const err = error as {
     response?: { status?: number; data?: unknown };
@@ -19,7 +19,6 @@ const shouldFallback = (error: unknown, allow400 = false): boolean => {
   if (err.code === "ERR_NETWORK") return true;
   if (err.response && isPrismaErrorInResponse(err.response.data)) return true;
   if (err.response?.status && err.response.status >= 500) return true;
-  if (allow400 && err.response?.status === 400) return true;
   return false;
 };
 
@@ -55,10 +54,13 @@ export const authApi = {
       clearMockUser();
       return data;
     } catch (error) {
-      if (!shouldFallback(error, ALLOW_MOCK_AUTH)) {
+      if (!shouldFallback(error)) {
         throw error;
       }
-      console.warn("[authApi.login] ... Используем мок-пользователя.", error);
+      console.warn(
+        "[authApi.login] БД API недоступна. Используем мок-пользователя.",
+        error,
+      );
       const mockUser: User = {
         id: 1,
         email: credentials.email,
@@ -81,11 +83,11 @@ export const authApi = {
       clearMockUser();
       return data;
     } catch (error) {
-      if (!shouldFallback(error, ALLOW_MOCK_AUTH)) {
+      if (!shouldFallback(error)) {
         throw error;
       }
       console.warn(
-        "[authApi.register] ... Используем мок-пользователя.",
+        "[authApi.register] БД API недоступна. Используем мок-пользователя.",
         error,
       );
       const mockUser: User = {
@@ -134,17 +136,9 @@ export const authApi = {
   async logout(): Promise<void> {
     try {
       await axiosInstance.get("/auth/logout");
-    } catch (error) {
-      if (!shouldFallback(error)) {
-        clearMockUser();
-        throw error;
-      }
-      console.warn(
-        "[authApi.logout] БД API недоступна. Очищаем мок-пользователя.",
-        error,
-      );
-    } finally {
       clearMockUser();
+    } catch (error) {
+      throw error;
     }
   },
 };
