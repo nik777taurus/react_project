@@ -1,0 +1,101 @@
+.section {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.title {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 48px;
+  margin-bottom: 64px;
+}
+
+.gridWrapper {
+  width: 100%;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  -moz-column-gap: 40px;
+       column-gap: 40px;
+  row-gap: 64px;
+}
+
+.cardWrapper {
+  display: flex;
+  position: relative;
+}
+
+.rank {
+  position: absolute;
+  top: -12px;
+  left: -12px;
+  width: 62px;
+  height: 48px;
+  border-radius: var(--border-radius-xl);
+  background: var(--text-primary);
+  color: var(--text-rank);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.skeletonCard {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.skeletonCard > * {
+  width: 100%;
+}
+
+.skeletonPoster {
+  width: 224px;
+  height: 336px;
+  border-radius: var(--border-radius-xs);
+  background: linear-gradient(90deg, var(--bg-card) 0%, var(--bg-card-hover) 50%, var(--bg-card) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+@media (max-width: 768px) {
+  .section {
+    max-width: 375px;
+    padding: 0 20px;
+  }
+  .title {
+    font-size: 24px;
+    line-height: 32px;
+    margin-bottom: 0;
+  }
+  .gridWrapper {
+    width: calc(100% + 40px);
+    margin: 0 -20px;
+    padding: 40px 0 32px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+  }
+  .gridWrapper::-webkit-scrollbar {
+    display: none;
+  }
+  .grid {
+    width: 2640px;
+    grid-template-columns: repeat(10, 1fr);
+    margin: 0;
+    padding: 0 20px;
+  }
+}/*# sourceMappingURL=TopMovies.module.css.map */
